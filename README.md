@@ -1,4 +1,4 @@
-# EP2 – Agente Inteligente para Diagnóstico FTTH
+# Agente Inteligente FTTH | EP1, EP2 y EP3.
 
 **Ingeniería de Soluciones con Inteligencia Artificial – Duoc UC**
 
@@ -80,3 +80,39 @@ El prototipo incorpora una interfaz desarrollada con Gradio que permite ingresar
 - [Evidencia visual SIM-005](evidencias/EP2_Gradio_SIM005_Evidencia.png)
 
 La aplicación se ejecuta desde Google Colab. El modo real requiere credenciales de Gemini y una base FTTH anonimizada. El enlace temporal de Gradio solo permanece disponible mientras la sesión correspondiente esté activa.
+
+
+
+## EP3 – Observabilidad y trazabilidad
+
+La tercera etapa del proyecto incorpora mecanismos de
+observabilidad para analizar el desempeño del Agente
+Inteligente FTTH desarrollado en las evaluaciones anteriores.
+
+Se implementaron registros de ejecución por nodo,
+medición de latencia, seguimiento de errores,
+verificación del cumplimiento de reglas y un
+dashboard de monitoreo.
+
+### Resultados de las pruebas
+
+- Ejecuciones evaluadas: 4
+- Errores registrados: 0
+- Latencia promedio: 64,53 segundos
+- Cumplimiento de reglas verificadas: 100 %
+
+Estos resultados corresponden a escenarios de prueba.
+El cumplimiento de reglas no representa la precisión
+técnica de los diagnósticos generados por Gemini.
+
+### Archivos de la EP3
+
+- [Notebook principal](notebooks/EP3_Observabilidad_Agente_FTTH_Entrega.ipynb)
+- [Documentación técnica](docs/EP3_Guia_GitHub_y_Ejecucion.md)
+- [Dashboard de observabilidad](evidencias/EP3/EP3_Dashboard_Observabilidad_FTTH.png)
+- [Registros y métricas](evidencias/EP3/)
+  
+La solución mantiene la supervisión humana como
+requisito para validar los diagnósticos y las
+intervenciones sobre redes FTTH.
+
