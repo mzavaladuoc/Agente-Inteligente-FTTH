@@ -1,0 +1,5 @@
+﻿id_ejecucion,escenario,latencia_total_ms,exito_ejecucion,error_tipo,nodos_ejecutados,memoria_rss_antes_mib,memoria_rss_despues_mib,memoria_delta_mib,siguiente_paso,validacion_otdr_estado,n_antecedentes,n_verificaciones,resultado_escrito,cumplimiento_reglas_pct
+751af9ee739a,SIM-001,26.41,True,,3,335.14,335.25,0.11,solicitar_informacion,no_ejecutado,0,0,True,100.0
+7d5955c565f1,SIM-002,145348.41,True,,6,335.25,335.45,0.2,consultar_rag,sin_mediciones,3,4,True,100.0
+7b3564df066f,SIM-005,60487.39,True,,6,335.45,335.51,0.06,consultar_rag,origenes_diferentes,3,6,True,100.0
+e85ea52e4d24,SIM-005,52249.21,True,,6,335.51,335.59,0.08,consultar_rag,origenes_diferentes,3,6,True,100.0

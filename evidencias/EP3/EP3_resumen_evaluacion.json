@@ -1,0 +1,17 @@
+{
+  "proyecto": "EP3 Observabilidad Agente FTTH",
+  "modo": "real",
+  "datos_incidentes_simulados": true,
+  "fecha_utc": "2026-12-07T17:56:42.420884+00:00",
+  "ejecuciones": 4,
+  "latencia_promedio_ms": 64527.86,
+  "frecuencia_errores_pct": 0.0,
+  "cumplimiento_reglas_pct": 100.0,
+  "consistencia_estructural_SIM005_pct": 100.0,
+  "advertencias": [
+    "Cumplimiento de reglas NO es precisión diagnóstica.",
+    "La consistencia se mide estructuralmente, no semánticamente.",
+    "El RSS refleja el proceso, no el consumo exclusivo del agente.",
+    "Los intervalos entre eventos aproximan los tiempos de nodos."
+  ]
+}
