@@ -1,0 +1,100 @@
+=== RESPUESTA NORMAL ===
+Ticket: EFT-234EE48AE2EE
+Fuentes: ['FTTH-0306', 'FTTH-0084', 'FTTH-0405', 'ITU-G984.1']
+
+VALIDACIÓN PREVIA OTDR
+Estado: origenes_diferentes
+Advertencia: Mediciones desde distintos orígenes: no sumar ni restar distancias para localizar fallas sin validar el mismo evento, fibra y recorrido óptico.
+
+### 1. Resumen de la Incidencia
+- **Estado:** Clientes FTTH sin servicio.
+- **Reporte:** Posible daño físico en caja CTO.
+- **Distancia OTDR actual:** 1250.0 m (Origen: Nodo FTTH, Sentido: Hacia red de distribución, $\lambda = 1550\text{ nm}$).
+- **Nota del rol:** Como asistente de apoyo para diagnóstico FTTH, las recomendaciones aquí presentadas sirven de guía analítica. La decisión final de intervención corresponde a los especialistas en terreno.
+
+---
+
+### 2. Antecedentes y Casos Relevantes
+*Nota: Los casos históricos recopilados no representan la incidencia actual y sirven únicamente de referencia operativa.*
+
+#### Fuentes Internas
+- **`FTTH-0306`** (Motivo: CTO en mal estado | Distancia: 0.0 m):
+  - *Detalles:* Intervención por NAP vandalizada/desordenada. Reparación de ordenamiento en cassette y derivación para cambio de cable drop cortado del cliente.
+- **`FTTH-0084`** (Motivo: CTO en mal estado | Distancia: 0.0 m):
+  - *Detalles:* Reparación de cables y buffers asociados a las FAT25, FAT26 y FAT27. Verificación de potencias finales en CTO.
+- **`FTTH-0405`** (Motivo: CTO en mal estado | Distancia: 0.0 m):
+  - *Detalles:* Inspección en SP1 con puertos degradados, manipulación (sin tapa, con huincha aisladora) y conector de puerto roto/desconectado. Se realizó reemplazo de preconectorizado.
+
+#### Fuente Externa
+- **`ITU-G984.1`**:
+  - Estándar que describe la arquitectura general de redes GPON (OLT, ODN y ONU/ONT) y la naturaleza pasiva de la red de distribución de punto a multipunto. 
+  - *Aclaración:* Corresponde a una referencia teórica del estándar GPON, no a un registro de falla de la red interna ni a una norma de procedimiento técnico operativo particular.
+
+---
+
+### 3. Lectura Prudente de Datos OTDR
+
+- **Medición Actual:** 1250.0 m (Origen: Nodo FTTH, Sentido: Hacia red de distribución, 1550 nm).
+- **Medición Histórica:** 850.0 m (Origen: Mufa de distribución, Sentido: Hacia CTO, 1550 nm).
+
+**Validación Técnica Obligatoria (`origenes_diferentes`):**
+1. **No sumar ni restar distancias:** Al provenir de orígenes distintos (Nodo FTTH vs. Mufa de distribución), **está estrictamente prohibido sumar o restar estas distancias** para intentar ubicar el punto de falla.
+2. **Verificación de ruta:** No se puede afirmar que los orígenes distintos prueben por sí solos recorridos ópticos diferentes; la trayectoria real y la continuidad del hilo deben ser verificadas en los planos y la topología de la red.
+3. **Interpretación de la traza:** El OTDR por sí solo no confirma una falla definitiva en el punto indicado sin antes conocer los parámetros de configuración (ancho de pulso, bobina de lanzamiento) y cotejar el evento con la infraestructura real de la red.
+
+---
+
+### 4. Verificaciones y Plan de Acción Recomendado
+
+1. **Confirmación Inicial:**
+   - Identificar el Nodo, la CTO/NAP exacta y determinar la cantidad total de clientes afectados.
+
+2. **Inspección Física en Terreno:**
+   - Revisar visualmente el estado de la CTO/NAP, los conectores, los adaptadores, el cassette y los cables drop para descartar vandalismo, desconexiones o daño mecánico externo.
+
+3. **Mediciones de Potencia (OPM):**
+   - Utilizar el medidor de potencia óptica (**OPM**) en la CTO/NAP para comprobar si la pérdida de señal afecta a un solo cliente (drop/puerto) o a toda la rama PON.
+
+4. **Uso del Localizador Visual de Fallas (VFL):**
+   - Emplear el **VFL** únicamente para verificar continuidad de fibra y detectar rupturas o curvaturas pronunciadas visibles en tramos accesibles y de corto alcance (ej. pigtails o drops en el entorno de la CTO).
+   - *Nota:* El VFL no permite diagnosticar de forma fiable macrodoblados internos en tramos de cable canalizado o cubierto.
+
+5. **Contraste con Topología y Planos:**
+   - Revisar la traza OTDR de 1250 m considerando longitud de onda (1550 nm), pulso y sentido. Cruzar esta distancia con la cartografía oficial antes de cortar o fusionar fibra.
+
+6. **Validación:**
+   - Confirmar todos los hallazgos y potencias medidas con los técnicos en terreno antes de cerrar la intervención.
+
+---
+
+### 5. Información Faltante
+Para completar el diagnóstico con precisión, se requiere:
+- Identificación exacta del identificador de la CTO/NAP afectada y recuento confirmado de clientes fuera de servicio.
+- Ancho de pulso y tipo de fibra configurados en la medición OTDR.
+- Lecturas reales de potencia óptica ($\text{dBm}$) tomadas con OPM en la CTO.
+- Planos o esquemático de la ruta óptica entre el Nodo FTTH y la CTO.
+
+=== RESPUESTA CONCISA ===
+Ticket: EFT-2F842C2AA1D3
+Fuentes: ['FTTH-0306', 'FTTH-0084', 'FTTH-0405', 'ITU-G984.1']
+
+VALIDACIÓN PREVIA OTDR
+Estado: origenes_diferentes
+Advertencia: Mediciones desde distintos orígenes: no sumar ni restar distancias para localizar fallas sin validar el mismo evento, fibra y recorrido óptico.
+
+**Resumen:**
+Incidencia activa por clientes FTTH sin servicio, reportándose un posible daño físico en la caja CTO.
+
+**Casos históricos y fuente externa:**
+- **FTTH-0306**, **FTTH-0084**, **FTTH-0405**: Casos internos de cajas CTO/NAP degradadas, vandalizadas o manipuladas, requiriendo reparación de cables, drops y preconectores.
+- **ITU-G984.1**: Referencia externa que define la red ODN pasiva entre OLT y ONT/ONU (sin implicar cumplimiento normativo).
+
+**Lectura prudente del OTDR:**
+Se reportan mediciones a 850.0 m (desde Mufa de distribución) y 1250.0 m (desde Nodo FTTH, 1550 nm). *Validación técnica obligatoria:* Debido a que provienen de **orígenes diferentes**, no sumar ni restar distancias para localizar fallas. Tampoco afirmar que orígenes distintos prueban recorridos diferentes sin verificar la ruta. El OTDR no confirma una falla sin conocer parámetros técnicos y topología.
+
+**Verificaciones requeridas e información faltante:**
+- Inspeccionar físicamente CTO y drops. Emplear VFL únicamente para localizar daños visibles accesibles de corto alcance (no para macrodoblados internos).
+- Efectuar mediciones de potencia óptica mediante OPM en CTO y rama PON.
+- Información faltante: Cartografía/planos, ancho de pulso OTDR, eventos y conteo exacto de clientes afectados.
+
+*La decisión final corresponde a especialistas en terreno.*
